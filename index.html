@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Memory Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Virtual Memory Simulator</h1>
+        <p>FIFO | LRU | Optimal Page Replacement</p>
+    </header>
+
+    <main>
+
+        <section class="settings">
+            <h2>Simulation Settings</h2>
+
+            <label>Page Reference String</label>
+            <input type="text" id="pages"
+                   placeholder="Example: 7 0 1 2 0 3 0 4">
+
+            <label>Number of Frames</label>
+            <input type="number" id="frames" min="1"
+                   placeholder="Enter frame number">
+
+            <label>Select Algorithm</label>
+            <select id="algorithm">
+                <option value="FIFO">FIFO</option>
+                <option value="LRU">LRU</option>
+                <option value="Optimal">Optimal</option>
+            </select>
+
+            <div class="button-group">
+                <button onclick="startSimulation()">Start Simulation</button>
+                <button onclick="nextStep()">Next Step</button>
+                <button onclick="resetSimulation()">Reset</button>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>Memory Frames</h2>
+            <div id="memoryFrames">
+                Frames will appear here.
+            </div>
+
+            <h3 id="currentStep">Simulation Not Started</h3>
+
+            <div id="pageMovement">
+                Page movement will appear here.
+            </div>
+        </section>
+
+
+        <section>
+            <h2>Step History</h2>
+            <div id="stepHistory"></div>
+        </section>
+
+
+        <section>
+            <h2>Simulation Results</h2>
+
+            <div class="results">
+                <p>Page Hits: <span id="hits">0</span></p>
+                <p>Page Faults: <span id="faults">0</span></p>
+                <p>Total Pages: <span id="total">0</span></p>
+            </div>
+        </section>
+
+
+        <section>
+            <h2>Performance Comparison</h2>
+
+            <button onclick="compareAlgorithms()">
+                Compare Algorithms
+            </button>
+
+            <div id="comparisonResults"></div>
+            <div id="comparisonGraph"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Virtual Memory and Page Replacement Simulator</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
